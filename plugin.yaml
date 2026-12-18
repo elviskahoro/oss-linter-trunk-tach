@@ -9,9 +9,14 @@ tools:
       known_good_version: 0.35.0
 
 lint:
+  # Mojo sources, so tach runs when only .mojo/.🔥 files change. Needs a tach
+  # build with Mojo support (elviskahoro/tach); stock tach ignores them.
+  files:
+    - name: mojo
+      extensions: [mojo, 🔥]
   definitions:
     - name: tach
-      files: [python]
+      files: [python, mojo]
       description: Enforces module dependencies and interfaces (import-graph boundaries)
       tools: [tach]
       suggest_if: config_present
